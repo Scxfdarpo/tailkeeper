@@ -24,8 +24,11 @@ git clone https://github.com/Scxfdarpo/tailkeeper.git
 cd tailkeeper
 npm install
 cp .env.example .env        # fill in COINGECKO_API_KEY if you have one
-npm test                    # unit tests (journal hash chain)
+npm test                    # unit tests (journal hash chain, universe floors, strategy)
 npm run probe               # fetch the Solana long-tail universe once, print its size
+npm run universe            # production universe build: snapshot + journal + summary
+npm run cycle               # one full rebalance cycle against live CoinGecko data
+npm run reconcile           # independently replay the journal from the snapshots -> EXACT
 npm run wallet:init         # create the devnet agent wallet + request a faucet airdrop
 npm run anchor-test         # write one Memo anchor transaction on devnet
 ```
@@ -55,11 +58,54 @@ Solana devnet only; no custom programs, no real funds.
 
 Market and onchain data: [CoinGecko](https://www.coingecko.com) — data provided by the CoinGecko API, shown in accordance with the CoinGecko attribution guide. Solana devnet anchors are verifiable on the [Solana Explorer](https://explorer.solana.com/?cluster=devnet).
 
+## Strategy — the exact rules
+
+Deterministic; no LLM anywhere in the decision path. The same pure
+functions (`src/strategy.ts`) drive the live cycle and the reconciler, so
+a cycle replayed from its snapshot reproduces every number bit-for-bit.
+
+**Universe floors** (applied to CoinGecko's Solana-ecosystem markets
+listing; every token's decision record keeps the values that decided it):
+exclude global market-cap rank ≤ 200; require a live price, market cap
+≥ $50,000 and 24h volume ≥ $10,000.
+
+**Scoring** (per universe member, components in [0, 1]; raw values become
+mid-rank percentiles within the universe):
+
+- momentum raw = 0.6 · (7d % change) + 0.4 · (30d % change) — if only one
+  is present it is used alone; if neither, the component is 0
+- liquidity raw = 24h volume (USD)
+- volatility raw = |24h % change| (fallback |7d % change|; if neither, the
+  percentile is 0.5); band score = 1 − 2·|volPct − 0.5|, peaking at median
+  volatility — the band prefers neither dead nor manic names
+- **score = 0.5 · momentum + 0.3 · liquidity + 0.2 · volatility band**
+
+Ranking: score desc, then market cap desc, then CoinGecko id asc. The
+basket is the **top 25, equal-weighted**.
+
+**Rebalance** (daily cycle): targets are equal weight over pre-trade NAV.
+Trades under $25 are dust and skipped (except full exits). Total traded
+notional is capped at **50% of NAV** per cycle by proportional scaling
+(the initial all-cash deployment is exempt). Sells execute before buys; a
+buy is clamped to the cash available. **Circuit-breaker:** if
+mark-to-market NAV is **≥ 15% below the running peak NAV**, the cycle
+trades nothing. **Fee model:** 25 bps of notional on every fill (a buy
+costs notional + fee; a sell yields notional − fee), executed at the
+cycle's CoinGecko reference prices against a $100,000 reference portfolio
+(no real funds).
+
+**Phase-2 dry run (8 Dec 2026, keyless CoinGecko):** universe **764**
+tokens (5,000 ecosystem rows decided, 4,236 excluded with reasons);
+cycle-0001 selected the top-25 basket and executed **25 fills, turnover
+$99,750.62, fees $249.38**, end NAV $99,750.62. `npm run reconcile`
+replays the journal from the committed snapshots and reports **EXACT**.
+
 ## Repository layout
 
 ```
-src/         agent code (CoinGecko client, journal, wallet, probe, anchor test)
-test/        unit tests
+src/         agent code (CoinGecko client, universe builder, strategy,
+             cycle runner, reconciler, journal, wallet, probe, anchors)
+test/        unit tests (journal, universe floors, strategy fixtures)
 data/        committed CoinGecko snapshots, probe summaries, run evidence
 ```
 

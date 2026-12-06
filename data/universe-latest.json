@@ -1,0 +1,31 @@
+{
+  "builtAt": "2026-12-06T03:25:53.114Z",
+  "mode": "keyless",
+  "snapshotFile": "data/snapshots/snapshot-db361a7fc3be.json.gz",
+  "snapshotHash": "db361a7fc3be48cf884ff7404fee647bb0fec7048a327381a86fef8adc5e30c9",
+  "universeHash": "39f371a44bef9c42155e327ecd753d0c80124152cb4717765403c4bab8d9d454",
+  "filters": {
+    "majorsMaxRank": 200,
+    "minMarketCapUsd": 50000,
+    "minVolume24hUsd": 10000
+  },
+  "counts": {
+    "tokenList": 7006,
+    "marketsRows": 5000,
+    "included": 764,
+    "excluded": 4236,
+    "noMarketData": 2006
+  },
+  "exclusionsByReason": {
+    "INCLUDED": 764,
+    "MAJOR_RANK_LE_200": 54,
+    "MARKET_CAP_BELOW_FLOOR": 3108,
+    "VOLUME_BELOW_FLOOR": 4145
+  },
+  "clientStats": {
+    "liveCalls": 0,
+    "cacheHits": 21,
+    "retries": 0,
+    "mode": "keyless"
+  }
+}

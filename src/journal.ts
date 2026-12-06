@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import * as fs from "node:fs";
+import * as path from "node:path";
 
 /**
  * Append-only, hash-chained decision journal (JSONL).
@@ -99,6 +100,7 @@ export class Journal {
       prev: this.prev,
     };
     const rec: JournalRecord = { ...body, hash: hashRecord(body) };
+    fs.mkdirSync(path.dirname(this.path), { recursive: true });
     fs.appendFileSync(this.path, canonical(rec) + "\n", "utf8");
     this.prev = rec.hash;
     return rec;

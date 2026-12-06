@@ -25,8 +25,30 @@ export interface MarketCoin {
   market_cap_rank: number | null;
   total_volume: number | null;
   price_change_percentage_24h: number | null;
+  /** Normalised from the API's `price_change_percentage_7d_in_currency`. */
+  price_change_percentage_7d: number | null;
+  /** Normalised from the API's `price_change_percentage_30d_in_currency`. */
+  price_change_percentage_30d: number | null;
   circulating_supply: number | null;
   last_updated: string;
+}
+
+/** Raw /coins/markets row as the API returns it (extra fields ignored). */
+type RawMarketCoin = Omit<
+  MarketCoin,
+  "price_change_percentage_7d" | "price_change_percentage_30d"
+> & {
+  price_change_percentage_7d_in_currency?: number | null;
+  price_change_percentage_30d_in_currency?: number | null;
+};
+
+function normalizeMarketCoin(raw: RawMarketCoin): MarketCoin {
+  const { price_change_percentage_7d_in_currency: p7, price_change_percentage_30d_in_currency: p30, ...rest } = raw;
+  return {
+    ...rest,
+    price_change_percentage_7d: p7 ?? null,
+    price_change_percentage_30d: p30 ?? null,
+  };
 }
 
 export interface TokenListEntry {
@@ -196,13 +218,13 @@ export class CoinGeckoClient {
         per_page: String(perPage),
         page: String(page),
         sparkline: "false",
-        price_change_percentage: "24h",
+        price_change_percentage: "24h,7d,30d",
       });
-      const rows = await this.getJson<MarketCoin[]>(
+      const rows = await this.getJson<RawMarketCoin[]>(
         `/coins/markets?${qs.toString()}`,
         ttlMs,
       );
-      out.push(...rows);
+      out.push(...rows.map(normalizeMarketCoin));
       if (rows.length < perPage) break;
     }
     return out;
@@ -229,13 +251,13 @@ export class CoinGeckoClient {
         vs_currency: "usd",
         ids: chunk.join(","),
         sparkline: "false",
-        price_change_percentage: "24h",
+        price_change_percentage: "24h,7d,30d",
       });
-      const rows = await this.getJson<MarketCoin[]>(
+      const rows = await this.getJson<RawMarketCoin[]>(
         `/coins/markets?${qs.toString()}`,
         ttlMs,
       );
-      out.push(...rows);
+      out.push(...rows.map(normalizeMarketCoin));
     }
     return out;
   }
