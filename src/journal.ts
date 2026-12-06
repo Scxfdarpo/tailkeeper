@@ -107,6 +107,16 @@ export class Journal {
   }
 }
 
+/** Parse every record in a journal file (empty list when it doesn't exist). */
+export function readRecords(path: string): JournalRecord[] {
+  if (!fs.existsSync(path)) return [];
+  return fs
+    .readFileSync(path, "utf8")
+    .split("\n")
+    .filter((l) => l.trim())
+    .map((l) => JSON.parse(l) as JournalRecord);
+}
+
 export interface VerifyResult {
   ok: boolean;
   count: number;

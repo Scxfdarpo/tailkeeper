@@ -31,6 +31,8 @@ npm run cycle               # one full rebalance cycle against live CoinGecko da
 npm run reconcile           # independently replay the journal from the snapshots -> EXACT
 npm run wallet:init         # create the devnet agent wallet + request a faucet airdrop
 npm run anchor-test         # write one Memo anchor transaction on devnet
+npm run anchor-pending      # settle anchors that failed to land when their cycle closed
+npm run dashboard           # regenerate the static dashboard in docs/
 ```
 
 The CoinGecko client works **keyless** (public API, with disk cache and pacing) and automatically uses a Demo or Analyst/Pro key from `.env` when present. See `.env.example` for all settings. The agent wallet keypair lives outside this repo (path in `.env`) and is never committed.
@@ -51,7 +53,7 @@ All responses go through a disk cache with rate-limit backoff; every number the 
 Solana devnet only; no custom programs, no real funds.
 
 - The agent operates its **own Solana wallet** (keypair generated locally, stored outside the repo) and **signs transactions itself**.
-- For every rebalance cycle it submits a **Memo program** transaction whose payload is `tailkeeper:v1:<cycle>:<journal-hash>:<snapshot-hash>:<state-hash>` — anchoring the cycle's evidence on-chain, verifiable by anyone on the Solana Explorer.
+- For every rebalance cycle it submits a **Memo program** transaction whose payload is `tailkeeper:v1:cycle:<n>:<journal-hash>:<snapshot-hash>:<state-hash>` — the three hashes in full (the payload is ~216 bytes, inside the Memo program's 566-byte limit), anchoring the cycle's evidence on-chain, verifiable by anyone on the Solana Explorer. Confirmation is polled over HTTP, and an anchor that cannot land (flaky RPC, …) waits in a persistent pending queue and settles in a later run — the journal records the delay honestly (`anchor-pending`, then `anchor` with `delayed: true`).
 - The wallet's devnet SOL balance and full transaction history are public, so the anchor chain can be audited independently of this repo.
 
 ## Attribution
@@ -83,6 +85,16 @@ mid-rank percentiles within the universe):
 Ranking: score desc, then market cap desc, then CoinGecko id asc. The
 basket is the **top 25, equal-weighted**.
 
+> **A note on what can end up in the basket:** CoinGecko's
+> Solana-ecosystem listing includes tokenized-stock listings (for
+> example xStocks and Ondo tokenized stocks). They are Solana-ecosystem
+> listings like any other, and the index is **rules-based and
+> category-blind**: if a tokenized stock passes the same floors and
+> scores in the top 25, it is held; if it doesn't, it isn't. There is
+> deliberately **no post-hoc filter** removing them for appearances —
+> the rules you see above are the whole strategy, and the reconciler
+> replays them exactly.
+
 **Rebalance** (daily cycle): targets are equal weight over pre-trade NAV.
 Trades under $25 are dust and skipped (except full exits). Total traded
 notional is capped at **50% of NAV** per cycle by proportional scaling
@@ -94,11 +106,27 @@ costs notional + fee; a sell yields notional − fee), executed at the
 cycle's CoinGecko reference prices against a $100,000 reference portfolio
 (no real funds).
 
-**Phase-2 dry run (8 Dec 2026, keyless CoinGecko):** universe **764**
-tokens (5,000 ecosystem rows decided, 4,236 excluded with reasons);
+**Phase-2 dry run (keyless CoinGecko):** universe **764** tokens
+(5,000 ecosystem rows decided, 4,236 excluded with reasons);
 cycle-0001 selected the top-25 basket and executed **25 fills, turnover
 $99,750.62, fees $249.38**, end NAV $99,750.62. `npm run reconcile`
 replays the journal from the committed snapshots and reports **EXACT**.
+
+**Phase 3 — anchors live (6 Dec 2026):** the agent wallet
+(`9RpQrshG746XDgJxQqiT8E1RhqnpZS3vyYZpKE4Xgu5G`, devnet) holds 10 SOL
+from the official faucet. Cycle-0002 ran end-to-end with anchoring:
+universe **761** tokens, **33 fills, turnover $49,306.99, fees
+$123.27**, end NAV **$98,768.66**. Both cycles are anchored on devnet —
+cycle-0001 retroactively via the pending queue (it closed before the
+anchor layer existed; its anchor record is marked `delayed: true`):
+
+- cycle-0001: [GzFHr62r…pQ9M98B](https://explorer.solana.com/tx/GzFHr62ro8hubQs4RaKZfhQqpw5cZSW2bLbVjcqpqS7jCjnCXox1Jf5Cpp5ae1V2vCeuCL34WWZ2nG32pQ9M98B?cluster=devnet)
+- cycle-0002: [29J7Rd77…6h13HKga4](https://explorer.solana.com/tx/29J7Rd77xrhdJyHz13n5JbmSpDTcRKAbLLeMakkjzucg9J3EHt5tZwUh3LugBdGa8fF4SgeCJjS7ebt6h13HKga4?cluster=devnet)
+
+`npm run reconcile` now also fetches each anchor transaction from
+devnet and checks its Memo payload against the journal: **2 anchors
+verified, EXACT**. The live dashboard is generated with
+`npm run dashboard` (see `docs/`).
 
 ## Repository layout
 
