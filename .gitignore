@@ -1,0 +1,15 @@
+node_modules/
+dist/
+
+# Secrets — never commit. (.env.example is the only env file in git.)
+.env
+.env.*
+!.env.example
+agent-wallet.json
+*-keypair.json
+
+# Runtime data: the response cache is disposable; snapshots and probe
+# summaries under data/ are evidence and ARE committed.
+data/cache/
+
+*.log

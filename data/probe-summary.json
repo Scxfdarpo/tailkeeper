@@ -1,0 +1,22 @@
+{
+  "probedAt": "2026-12-06T03:17:13.946Z",
+  "mode": "keyless",
+  "filters": {
+    "majorsMaxRank": 200,
+    "minMarketCapUsd": 50000,
+    "minVolume24hUsd": 10000
+  },
+  "counts": {
+    "onchainTokenList": 7006,
+    "ecosystemWithMarketData": 5000,
+    "afterMajorsExcluded": 4946,
+    "longTailUniverse": 764
+  },
+  "notes": "Ecosystem pagination is capped (maxPages); the category continues into dust well past the cap. The floor-passing universe is converged: widening the fetch from 2,500 to 5,000 coins added zero new members (764 at both widths), because results are ordered by market cap and later pages fall below the floors.",
+  "clientStats": {
+    "liveCalls": 0,
+    "cacheHits": 21,
+    "retries": 0,
+    "mode": "keyless"
+  }
+}
