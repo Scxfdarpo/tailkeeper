@@ -1,300 +1,360 @@
 {
-  "cycle": 4,
-  "navUsd": 95174.06224137597,
+  "cycle": 5,
+  "navUsd": 96057.03800879703,
   "cashUsd": 0,
   "peakNavUsd": 100000,
-  "totalFeesUsd": 611.9913627093641,
-  "totalFills": 161,
+  "totalFeesUsd": 731.9127584756526,
+  "totalFills": 230,
   "positions": [
     {
       "id": "act-i-the-ai-prophecy",
       "qty": 310845.37540708657,
-      "priceUsd": 0.01169348
+      "priceUsd": 0.01221164
     },
     {
       "id": "ai-frontier",
-      "qty": 1605.751392633015,
-      "priceUsd": 0.78048
+      "qty": 2719.2073384048444,
+      "priceUsd": 0.820478
     },
     {
       "id": "ai-rig-complex",
-      "qty": 38683.50225618367,
-      "priceUsd": 0.02688231
+      "qty": 77335.79945592105,
+      "priceUsd": 0.02640252
     },
     {
       "id": "alphabet-class-a-ondo-tokenized-stock",
-      "qty": 5.572611155848665,
-      "priceUsd": 269.76
+      "qty": 3.560056056728498,
+      "priceUsd": 270.08
     },
     {
       "id": "alphabet-xstock",
-      "qty": 5.564360324999021,
-      "priceUsd": 270.16
+      "qty": 3.554785023182852,
+      "priceUsd": 270.21
     },
     {
       "id": "amc-entertainment-backpack-securities",
-      "qty": 408.49662646786294,
-      "priceUsd": 3.68
+      "qty": 260.9675874627933,
+      "priceUsd": 3.7
     },
     {
       "id": "anthropic-ondo-tokenized-stock",
-      "qty": 19.35688359002755,
-      "priceUsd": 113.9
+      "qty": 12.366122224720586,
+      "priceUsd": 121.49
     },
     {
       "id": "anthropic-xstock",
-      "qty": 32.55392580802817,
-      "priceUsd": 113.96
+      "qty": 20.79703706251349,
+      "priceUsd": 121.38
+    },
+    {
+      "id": "apecoin",
+      "qty": 27277.44965584256,
+      "priceUsd": 0.050935
     },
     {
       "id": "apple-xstock",
-      "qty": 4.394876729722951,
-      "priceUsd": 342.05
+      "qty": 2.8076618092766537,
+      "priceUsd": 339.97
+    },
+    {
+      "id": "arcium",
+      "qty": 8500.005495181216,
+      "priceUsd": 0.163456
     },
     {
       "id": "argentine-football-association-fan-token",
-      "qty": 52346.36593502526,
-      "priceUsd": 0.071666
+      "qty": 33441.41406656829,
+      "priceUsd": 0.071201
+    },
+    {
+      "id": "as-roma-fan-token",
+      "qty": 2285.1443382285984,
+      "priceUsd": 0.608004
+    },
+    {
+      "id": "atletico-madrid",
+      "qty": 1987.868418807575,
+      "priceUsd": 0.698928
     },
     {
       "id": "ava-ai",
-      "qty": 338127.55882179854,
-      "priceUsd": 0.00793139
+      "qty": 402027.2900276306,
+      "priceUsd": 0.00746917
     },
     {
       "id": "bless-2",
-      "qty": 258505.66398248542,
-      "priceUsd": 0.01545788
+      "qty": 165146.03818958107,
+      "priceUsd": 0.01317974
     },
     {
       "id": "bloom-energy-ondo-tokenized",
-      "qty": 1.9359028869256096,
-      "priceUsd": 177.96
+      "qty": 1.2367492733822578,
+      "priceUsd": 177.73
     },
     {
       "id": "bluzo",
-      "qty": 751678.893434474,
-      "priceUsd": 0.00199988
+      "qty": 480209.1734819487,
+      "priceUsd": 0.00219476
     },
     {
       "id": "broadcom-ondo-tokenized-stock",
-      "qty": 1.3042970949880366,
-      "priceUsd": 318.93
+      "qty": 0.8332486590082913,
+      "priceUsd": 353.12
+    },
+    {
+      "id": "chill-guy",
+      "qty": 184551.41839173538,
+      "priceUsd": 0.0075284
     },
     {
       "id": "cisco-systems-ondo-tokenized-stock",
-      "qty": 22.182106861936216,
-      "priceUsd": 116.71
+      "qty": 25.747224225860244,
+      "priceUsd": 120.02
     },
     {
       "id": "claudia-2",
-      "qty": 324442.3408813882,
-      "priceUsd": 0.01208222
+      "qty": 321405.2733481001,
+      "priceUsd": 0.01217303
     },
     {
       "id": "comedian",
-      "qty": 27590.485186780505,
-      "priceUsd": 0.054485
+      "qty": 17626.14888250123,
+      "priceUsd": 0.054184
+    },
+    {
+      "id": "debridge",
+      "qty": 104002.82791642363,
+      "priceUsd": 0.01335903
     },
     {
       "id": "dogwifjob",
-      "qty": 158599.9868046326,
-      "priceUsd": 0.00276297
+      "qty": 623961.856300123,
+      "priceUsd": 0.00265838
+    },
+    {
+      "id": "doublezero",
+      "qty": 100502.73166108162,
+      "priceUsd": 0.01382427
     },
     {
       "id": "elizaos",
-      "qty": 6083155.16895467,
-      "priceUsd": 0.00019604
+      "qty": 3886216.4966466688,
+      "priceUsd": 0.00020805
     },
     {
       "id": "fight-2",
-      "qty": 147292.9477926755,
-      "priceUsd": 0.0318334
+      "qty": 138127.49706882559,
+      "priceUsd": 0.03155554
     },
     {
       "id": "galatasaray-fan-token",
-      "qty": 453.12097243477615,
-      "priceUsd": 0.931113
+      "qty": 1704.5908082135907,
+      "priceUsd": 0.981812
     },
     {
       "id": "international-business-machines-backpack-securities",
-      "qty": 1.5112194519041853,
-      "priceUsd": 279.06
+      "qty": 0.9654407623885394,
+      "priceUsd": 278.44
     },
     {
       "id": "ionq-ondo-tokenized",
-      "qty": 26.36235809390771,
-      "priceUsd": 29.69
+      "qty": 16.84156133940209,
+      "priceUsd": 29.13
     },
     {
       "id": "jelly-my-jelly",
-      "qty": 25054.336615862787,
-      "priceUsd": 0.05262
+      "qty": 16005.93336267569,
+      "priceUsd": 0.052738
     },
     {
       "id": "jotchua",
-      "qty": 932472.9304719444,
-      "priceUsd": 0.00161213
+      "qty": 595709.2305602399,
+      "priceUsd": 0.00153334
     },
     {
       "id": "kled-ai",
-      "qty": 132731.2415094706,
-      "priceUsd": 0.01132565
+      "qty": 84795.19690817563,
+      "priceUsd": 0.012755
     },
     {
       "id": "micron-technology-backpack-securities",
-      "qty": 2.119278171516411,
-      "priceUsd": 709.33
+      "qty": 1.353898357412036,
+      "priceUsd": 762.56
     },
     {
       "id": "micron-technology-ondo-tokenized-stock",
-      "qty": 0.5693988791030391,
-      "priceUsd": 701.94
+      "qty": 0.3637598015640626,
+      "priceUsd": 767.09
+    },
+    {
+      "id": "moonbirds",
+      "qty": 23936.20291533019,
+      "priceUsd": 0.058045
+    },
+    {
+      "id": "nullmask",
+      "qty": 117135.39574703433,
+      "priceUsd": 0.01186129
     },
     {
       "id": "palantir-technologies-ondo-tokenized-stock",
-      "qty": 14.403503488176467,
-      "priceUsd": 178.45
+      "qty": 9.201661195645283,
+      "priceUsd": 180.4
     },
     {
       "id": "palo-alto-networks-ondo-tokenized-stock",
-      "qty": 3.3419080327572597,
-      "priceUsd": 432.93
+      "qty": 2.1349740005742825,
+      "priceUsd": 442.26
     },
     {
       "id": "portal-2",
-      "qty": 144771.37145641362,
-      "priceUsd": 0.01834352
+      "qty": 92487.019707695,
+      "priceUsd": 0.01835394
     },
     {
       "id": "quantum-computing-backpack-securities",
-      "qty": 142.15258076563364,
+      "qty": 90.81400836717995,
       "priceUsd": 5.41
     },
     {
       "id": "quantum-inu-2",
-      "qty": 2022993.10750939,
-      "priceUsd": 0.0004436
+      "qty": 1292386.757965352,
+      "priceUsd": 0.00038748
     },
     {
       "id": "quantus",
-      "qty": 22.791381491202404,
-      "priceUsd": 33.04
+      "qty": 14.560247153402566,
+      "priceUsd": 33.79
     },
     {
       "id": "qustream",
-      "qty": 617974.2424756011,
-      "priceUsd": 0.00204464
+      "qty": 394792.1150964324,
+      "priceUsd": 0.00171104
+    },
+    {
+      "id": "rif-token",
+      "qty": 36933.61616313427,
+      "priceUsd": 0.03761822
     },
     {
       "id": "roblox-backpack-securities",
-      "qty": 21.862530328704707,
-      "priceUsd": 68.76
+      "qty": 13.96685168503606,
+      "priceUsd": 71.49
     },
     {
       "id": "rocket-lab-ondo-tokenized",
-      "qty": 7.625472931262103,
-      "priceUsd": 55.75
+      "qty": 4.87152437791518,
+      "priceUsd": 56
     },
     {
       "id": "roundhill-memory-etf-ondo-tokenized",
-      "qty": 20.40566287452547,
-      "priceUsd": 39.37
+      "qty": 13.036133632214813,
+      "priceUsd": 40.68
     },
     {
       "id": "sanctum-2",
-      "qty": 51190.68154419123,
-      "priceUsd": 0.050659
+      "qty": 32703.106458125687,
+      "priceUsd": 0.04873512
     },
     {
       "id": "sandisk-backpack-securities",
-      "qty": 12.155316629562055,
-      "priceUsd": 83.99
+      "qty": 7.765409675697136,
+      "priceUsd": 85.97
     },
     {
       "id": "sandisk-ondo-tokenized",
-      "qty": 0.5154092959222117,
-      "priceUsd": 672.82
+      "qty": 0.3292686201003382,
+      "priceUsd": 686.57
     },
     {
       "id": "silencio",
-      "qty": 2635899.341639502,
-      "priceUsd": 0.00042442
+      "qty": 1683941.1819146147,
+      "priceUsd": 0.00048136
     },
     {
       "id": "sk-hynix-ondo-tokenized",
-      "qty": 8.484595213452723,
-      "priceUsd": 122.37
+      "qty": 5.4203736334339485,
+      "priceUsd": 129.22
     },
     {
       "id": "sp500-xstock",
-      "qty": 2.141864480162051,
-      "priceUsd": 701.85
+      "qty": 1.3683275940202027,
+      "priceUsd": 708.52
     },
     {
       "id": "spacex-backpack-securities",
-      "qty": 17.626841922483408,
-      "priceUsd": 136.55
+      "qty": 20.912689150482905,
+      "priceUsd": 143.95
     },
     {
       "id": "spacex-ondo-tokenized-stock",
-      "qty": 17.6124489716334,
-      "priceUsd": 136.37
+      "qty": 11.251692228602332,
+      "priceUsd": 144.8
     },
     {
       "id": "spacex-xstocks",
-      "qty": 17.60844659728509,
-      "priceUsd": 136.68
+      "qty": 20.887545987446057,
+      "priceUsd": 144.15
     },
     {
       "id": "starpower",
-      "qty": 77181.77896738572,
-      "priceUsd": 0.0333192
+      "qty": 49307.488356430316,
+      "priceUsd": 0.03598564
     },
     {
       "id": "stonk-3",
-      "qty": 41967.53432826913,
-      "priceUsd": 0.059032
+      "qty": 26810.9097500025,
+      "priceUsd": 0.052719
     },
     {
       "id": "super-inu-2",
-      "qty": 156067.36777125852,
-      "priceUsd": 0.01428498
+      "qty": 189904.80959366699,
+      "priceUsd": 0.01540306
+    },
+    {
+      "id": "swarms",
+      "qty": 219440.20782257817,
+      "priceUsd": 0.00633146
     },
     {
       "id": "tesla-xstock",
-      "qty": 1.012126885578506,
-      "priceUsd": 346.24
+      "qty": 0.6465960657240165,
+      "priceUsd": 351.28
     },
     {
       "id": "tessera-kalshi-tokenized-share",
-      "qty": 1.2614077229576695,
-      "priceUsd": 671.01
+      "qty": 0.805848834330817,
+      "priceUsd": 671.08
     },
     {
       "id": "tether-gold-tokens",
-      "qty": 0.37931759513225055,
-      "priceUsd": 3649.84
+      "qty": 0.2423265977488793,
+      "priceUsd": 3706.51
     },
     {
       "id": "unitas",
-      "qty": 4435.3845292074275,
-      "priceUsd": 0.129372
+      "qty": 2833.540169145366,
+      "priceUsd": 0.129715
     },
     {
       "id": "vertiv-ondo-tokenized",
-      "qty": 4.485213692488388,
-      "priceUsd": 169.63
+      "qty": 2.865373471268719,
+      "priceUsd": 174.21
     },
     {
       "id": "vine",
-      "qty": 161430.4236051184,
-      "priceUsd": 0.00684227
+      "qty": 103129.63550174824,
+      "priceUsd": 0.00685222
+    },
+    {
+      "id": "woo-network",
+      "qty": 108853.43153498431,
+      "priceUsd": 0.01276374
     },
     {
       "id": "zerebro",
-      "qty": 97763.65049235817,
-      "priceUsd": 0.02267023
+      "qty": 118729.91610495068,
+      "priceUsd": 0.02288683
     }
   ]
 }
