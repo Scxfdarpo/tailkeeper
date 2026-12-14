@@ -139,4 +139,17 @@ data/        committed CoinGecko snapshots, probe summaries, run evidence
 
 ## Screenshots / demo
 
-<!-- TODO (before submission): 2–4 screenshots/GIFs of the dashboard + link to the ≤3-minute demo video. -->
+**Demo video (2:09, unlisted):** https://youtu.be/CdLy9A_XNNU
+
+Final live run (cycle-0007, 2026-12-14): 7 cycles, 386 fills, 717-token
+universe, final NAV $93,773.54 (−6.23% from $100,000; SOL benchmark
+−3.20%), 7 devnet Memo anchors, independent reconcile verdict **EXACT**.
+Live dashboard: https://scxfdarpo.github.io/tailkeeper/
+
+![Universe from CoinGecko — 717 tokens survive the filters](docs/screenshots/universe.png)
+
+![Final run — 7 live cycles, 386 fills, NAV vs SOL benchmark](docs/screenshots/final-run.png)
+
+![Cycle-0007 devnet Memo anchor](docs/screenshots/anchor.png)
+
+![Independent reconcile — EXACT](docs/screenshots/reconcile.png)
