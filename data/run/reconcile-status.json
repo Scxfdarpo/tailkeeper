@@ -1,9 +1,9 @@
 {
   "verdict": "EXACT",
-  "detail": "replayed 6 cycle(s), 305 fills, 6 anchor(s) verified on devnet",
-  "checkedAt": "2026-12-13T01:28:22.908Z",
-  "cycles": 6,
-  "fills": 305,
-  "anchorsVerified": 6,
-  "journalRecords": 31
+  "detail": "replayed 7 cycle(s), 386 fills, 7 anchor(s) verified on devnet",
+  "checkedAt": "2026-12-14T09:49:26.455Z",
+  "cycles": 7,
+  "fills": 386,
+  "anchorsVerified": 7,
+  "journalRecords": 36
 }
